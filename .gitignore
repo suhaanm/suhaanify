@@ -1,0 +1,19 @@
+# Private: personal messages, emails and documents, and everything derived from them
+data/
+adapters/
+artifacts/
+logs/
+eval/out/
+eval/cache/
+*.joblib
+*.safetensors
+
+# Build and environment
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.pyc
+.DS_Store

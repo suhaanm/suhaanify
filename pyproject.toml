@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "suhaanify"
+version = "1.0.0"
+description = "On-device humanizer that rewrites text in Suhaan's own voice (fine-tuned local LLM)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  # pinned to the versions the model and style scorer were built and tested with
+  "mlx==0.32.5",
+  "mlx-lm==0.32.2",
+  "scikit-learn==1.9.1",       # the style scorer is a scikit-learn pickle
+  "tokenizers>=0.21",
+  "huggingface-hub>=0.30",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "joblib>=1.4",
+  "wordfreq>=3.0",
+  "pywebview>=5.0",
+]
+
+[project.optional-dependencies]
+# data preparation, training and evaluation (the runtime above does not need these)
+train = [
+  "torch==2.15.0",
+  "transformers==5.27.0",
+  "sentence-transformers==6.3.0",
+  "pyyaml>=6.0",
+  "numpy>=2.0",
+]
+
+[project.scripts]
+suhaanify = "suhaanify.cli:main"
+
+[tool.setuptools]
+packages = ["suhaanify"]
+
+[tool.setuptools.package-data]
+suhaanify = ["ui.html"]

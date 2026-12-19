@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to data/config.json (private, never committed) and fill in your own details.",
+  "imessage_handles": ["+15551234567", "you@example.com"],
+  "email_addresses": ["you@example.com"],
+  "prose_cutoff": "2022-12-01",
+  "shared_device_before": "",
+  "notes_allow": ["Title of a note you wrote yourself"],
+  "email_skip_subject": "^Fwd:|newsletter",
+  "exclude_text": "",
+  "test_docs": ["An essay held out for testing.docx"]
+}

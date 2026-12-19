@@ -1,0 +1,34 @@
+model: Qwen/Qwen3.5-2B
+train: true
+data: data/sft
+fine_tune_type: lora
+optimizer: adamw
+optimizer_config:
+  adamw:
+    weight_decay: 0.01
+mask_prompt: true
+num_layers: -1
+batch_size: 4
+grad_accumulation_steps: 2
+iters: 2082
+learning_rate: 0.00015
+lr_schedule:
+  name: cosine_decay
+  warmup: 41
+  warmup_init: 1.0e-06
+  arguments:
+  - 0.00015
+  - 1000
+  - 7.499999999999999e-06
+lora_parameters:
+  rank: 16
+  dropout: 0.05
+  scale: 4.0
+max_seq_length: 1280
+grad_checkpoint: true
+steps_per_report: 20
+steps_per_eval: 260
+val_batches: -1
+save_every: 260
+adapter_path: adapters/qwen35-2b
+seed: 0
